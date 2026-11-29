@@ -59,9 +59,8 @@ let
         or raises ValueError with a usable message.
         """
         state = value.lower()
-        if len(state) != 1 or state not in VALID_STATES:
-            valid = ", ".join(f"{s!r}" for s in VALID_STATES)
-            raise ValueError(f"invalid state {value!r}; expected one of: {valid}")
+        if len(state) != 1:
+            raise ValueError(f"invalid state {value!r}; expected a single character")
         return state
 
 
