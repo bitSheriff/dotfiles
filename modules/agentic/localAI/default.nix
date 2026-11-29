@@ -17,6 +17,23 @@ in
     # only need the base URL, which they build from `localAI.host`/`localAI.port`.
     # The backend-specific bits live in ./ollama.nix and ./lmstudio.nix.
 
+    networking.hosts = {
+      "127.0.0.1" = [ "localai.localhost" ];
+    };
+
+    services.nginx.virtualHosts."localai.localhost" = {
+      listen = [
+        {
+          addr = "127.0.0.1";
+          port = 80;
+        }
+      ];
+      locations."/" = {
+        proxyPass = "http://${cfg.host}:${toString cfg.port}";
+        proxyWebsockets = true;
+      };
+    };
+
     assertions = [
       {
         assertion = cfg.backend != "lmstudio" || !cfg.openFirewall;
