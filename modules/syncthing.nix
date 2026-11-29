@@ -58,14 +58,20 @@ in
     user = "benjamin";
     dataDir = "/home/benjamin/.config/syncthing";
     configDir = "/home/benjamin/.config/syncthing";
+    settings = {
+      gui = {
+        insecureSkipHostcheck = true;
+      };
+    };
   };
 
   networking.hosts = {
-    "127.0.0.1" = [ "syncthing.local" ];
+    # probably this is not needed because modern browsers will resolve all *.localhost urls to localhost
+    "127.0.0.1" = [ "syncthing.localhost" ];
   };
 
   services.nginx = {
-    virtualHosts."syncthing.local" = {
+    virtualHosts."syncthing.localhost" = {
       listen = [
         {
           addr = "127.0.0.1";
