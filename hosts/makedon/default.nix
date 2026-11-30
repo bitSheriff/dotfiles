@@ -209,6 +209,8 @@
       };
 
     };
+    gaming.enable = true;
+    gaming.sunshine.enable = true;
 
     browser.qutebrowser.enable = true;
     browser.chromium.enable = true;
