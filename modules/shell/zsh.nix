@@ -143,9 +143,9 @@ in
             "cd!" = "cd $(fd  --type d --hidden --exclude .git | fzf --ignore-case --no-preview )"; # change directory with fuzzy finder
             count = "'find . -type f | wc -l'"; # count files in the current directory
 
-            nixos-switch = "sudo nixos-rebuild switch --flake .#$(hostname)";
-            nixos-test = "sudo nixos-rebuild test --flake .#$(hostname)";
-            nixos-update = "nix flake update && sudo nixos-rebuild switch --flake .#$(hostname)";
+            nixos-switch = "nh os switch";
+            nixos-test = "nh os test";
+            nixos-update = "nh os swithc --update";
 
             ":q" = "exit"; # quit terminal like vim
             ":c" = "clear"; # clear terminal

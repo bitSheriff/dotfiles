@@ -58,7 +58,6 @@ in
 {
   environment.systemPackages = with pkgs; [
     agenix-cli # needed for age to encrypt nix
-    nh # nix cli helper
     agenix-cli # needed for age to encrypt nix
     nix-update # update helper for overlays
     nix-output-monitor # better show output (useful for nix build |& nom)
@@ -112,12 +111,12 @@ in
       ];
     };
 
-    # keeps your drive from filling up with old generations
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 7d";
-    };
+    # keeps your drive from filling up with old generations (done with nh)
+    # gc = {
+    #   automatic = true;
+    #   dates = "weekly";
+    #   options = "--delete-older-than 7d";
+    # };
 
     # de-duplicating the remaining files
     optimise = {
@@ -132,13 +131,24 @@ in
     '';
   };
 
-  # notify about the changes of nixos-rebuild
-  system.activationScripts.diff = {
-    supportsDryActivation = true;
-    text = ''
-      ${pkgs.nvd}/bin/nvd --nix-bin-dir=${pkgs.nix}/bin diff \
-           /run/current-system "$systemConfig"
-    '';
+  # notify about the changes of nixos-rebuild (no done with nh)
+  # system.activationScripts.diff = {
+  #   supportsDryActivation = true;
+  #   text = ''
+  #     ${pkgs.nvd}/bin/nvd --nix-bin-dir=${pkgs.nix}/bin diff \
+  #          /run/current-system "$systemConfig"
+  #   '';
+  # };
+
+  # nix cli helper
+  programs.nh = {
+    enable = true;
+    flake = "/etc/nixos";
+    clean = {
+      enable = true;
+      dates = "weekly";
+      extraArgs = "--keep 5 --keep-since 30d";
+    };
   };
 
 }
