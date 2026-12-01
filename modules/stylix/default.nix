@@ -27,6 +27,9 @@ in
 
     enable = true;
     autoEnable = true;
+    # Tracking nixpkgs-unstable means release numbers drift ahead of what
+    # Stylix's version check expects, even though inputs stay in sync.
+    enableReleaseChecks = false;
     base16Scheme = selected.base16Scheme;
     polarity = selected.polarity;
     image = selected.image;
