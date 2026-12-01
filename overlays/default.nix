@@ -28,6 +28,14 @@ inputs: final: prev: {
     };
   };
 
+  # brscan5 is missing passthru.saneBackendNames upstream, which the sane.nix
+  # module now requires. https://github.com/NixOS/nixpkgs/issues/595461
+  brscan5 = prev.brscan5.overrideAttrs (old: {
+    passthru = (old.passthru or { }) // {
+      saneBackendNames = [ "brother5" ];
+    };
+  });
+
   # Enable RAR decompression support (RAR is unfree)
   ouch = prev.ouch.override { enableUnfree = true; };
 

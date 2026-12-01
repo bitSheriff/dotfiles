@@ -145,7 +145,7 @@ in
 
             nixos-switch = "nh os switch";
             nixos-test = "nh os test";
-            nixos-update = "nh os swithc --update";
+            nixos-update = "nh os switch --update";
 
             ":q" = "exit"; # quit terminal like vim
             ":c" = "clear"; # clear terminal

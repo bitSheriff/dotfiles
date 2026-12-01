@@ -85,7 +85,6 @@
     # Scanning
     hardware.sane = {
       enable = true;
-      extraBackends = [ pkgs.brscan5 ];
       brscan5.enable = true;
     };
 
