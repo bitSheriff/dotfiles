@@ -24,6 +24,7 @@ in
     ])
     ++ (with scripts; [
       worktree-init
+      gp-all
     ]);
 
   ##################
