@@ -30,7 +30,6 @@
 
         # Editors & Viewers
         kdePackages.okular
-        stirling-pdf-desktop # pdf editor
 
         # Diagrams, Brainstorming and more
         drawio
@@ -52,6 +51,7 @@
       ]
       ++ lib.optionals config.cfg.office.typora.enable [ typora ]
       ++ lib.optionals config.cfg.office.apostrophe.enable [ apostrophe ]
+      ++ lib.optionals config.cfg.office.stirling-pdf.enable [ stirling-pdf-desktop ]
       ++ lib.optionals config.cfg.office.korganizer.enable [
         kdePackages.korganizer # Calendar and more
         kdePackages.akonadi # needed for korganizer

@@ -595,6 +595,14 @@ in
           description = "Install GNOME Calendar and its CalDAV backend (evolution-data-server, gnome-online-accounts).";
         };
       };
+
+      stirling-pdf = {
+        enable = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Install Stirling-PDF";
+        };
+      };
     };
 
     ############
