@@ -6,6 +6,7 @@
 }:
 {
   imports = [
+    ../modules/sunshine.nix
   ];
 
   config = lib.mkIf config.cfg.gaming.enable {
@@ -15,13 +16,6 @@
         mumble # install voice-chat
       ]
       ++ lib.optionals config.cfg.gaming.heroic.enable [ heroic ]; # for GOG and EPIC GAMES
-
-    services.sunshine = lib.mkIf config.cfg.gaming.sunshine.enable {
-      enable = true;
-      autoStart = true;
-      capSysAdmin = true; # KMS capture on Wayland needs CAP_SYS_ADMIN
-      openFirewall = true;
-    };
 
     hardware.graphics = {
       enable = true;

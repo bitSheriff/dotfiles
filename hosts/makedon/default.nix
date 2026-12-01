@@ -209,7 +209,8 @@
       };
 
     };
-    gaming.enable = true;
+
+    # screen sharing in local network
     gaming.sunshine.enable = true;
 
     browser.qutebrowser.enable = true;
