@@ -66,6 +66,7 @@
 
         # Networking & Security
         whosthere # discover local devices
+        tigervnc # VNC and RDP
 
       ]
       ++ lib.optionals config.cfg.development.git.guis.gitte.enable [ gitte ]
