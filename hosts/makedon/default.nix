@@ -181,7 +181,6 @@
       enable = true;
 
       zed.enable = true;
-      freecad.enable = true;
 
       git.tuis.lazygit.enable = true;
       git.guis.gitte.enable = true;

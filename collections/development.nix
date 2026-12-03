@@ -82,7 +82,7 @@
       ]
       ++ lib.optionals config.cfg.development.languages.typst.enable [
         typst # sooo much better than LaTeX
-        typesetter # minimal typst editor
+        # typesetter # minimal typst editor (need build, takes forever)
       ]
       ++ lib.optionals config.cfg.development.languages.rust.enable [
         rustup
