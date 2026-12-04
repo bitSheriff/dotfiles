@@ -86,6 +86,26 @@
         "type": "github"
       }
     },
+    "calinator": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796405490,
+        "narHash": "sha256-v8vHXpC4CFxesqXa4dtUHGJVw891GqPwNUdlnS5Oi20=",
+        "owner": "smanookian",
+        "repo": "calinator",
+        "rev": "cfb00f9a880d7df3632e6451f33091668b165a78",
+        "type": "github"
+      },
+      "original": {
+        "owner": "smanookian",
+        "repo": "calinator",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -620,6 +640,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "calinator": "calinator",
         "disko": "disko",
         "git-today": "git-today",
         "home-manager": "home-manager",

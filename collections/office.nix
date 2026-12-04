@@ -35,6 +35,7 @@
         drawio
 
         qalculate-gtk # cli and gui calculator
+        calinator # calendar for the terminal (via overlay)
 
         # Printers and Scanners
         simple-scan

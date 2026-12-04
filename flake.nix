@@ -50,6 +50,12 @@
     # git-today
     git-today.url = "github:bitSheriff/git-today";
 
+    # calinator, calendar for the terminal
+    calinator = {
+      url = "github:smanookian/calinator";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # my own flakes
     my-flakes.url = "github:bitSheriff/my-flakes";
 
