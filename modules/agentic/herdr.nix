@@ -121,9 +121,6 @@ in
     ## HOME MANAGER ##
     ##################
     home-manager.users.benjamin = lib.mkIf (lib.elem "benjamin" activeUsers) {
-      programs.antigravity-cli = {
-        enable = true;
-      };
 
       # Generate ~/.config/herdr/config.toml from the nix attrset above.
       xdg.configFile."herdr/config.toml".source = tomlFormat.generate "herdr-config.toml" herdrConfig;
