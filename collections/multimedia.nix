@@ -158,6 +158,7 @@ in
       ++ lib.optionals config.cfg.multimedia.ebooks.enable [
         exiftool # read and write metadata
         foliate # ebook reader
+        gnome-epub-thumbnailer # render epub thumbnails
       ]
       ++ lib.optionals config.cfg.multimedia.comics.enable [
         komikku # comic reader
