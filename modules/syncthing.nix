@@ -44,6 +44,34 @@ let
       echo "Process complete."
     '';
   };
+  st_delete = pkgs.writeShellApplication {
+    name = "st-delete";
+    runtimeInputs = with pkgs; [ fd ];
+    text = ''
+      mapfile -t conflicts < <(fd --hidden --no-ignore --exclude .git --exclude .stversions --exclude .trash ".sync-conflict-" . --type f)
+
+      if [ "''${#conflicts[@]}" -eq 0 ]; then
+        echo "No conflicted files found."
+        exit 0
+      fi
+
+      echo "Conflicted files found:"
+      printf '%s\n' "''${conflicts[@]}"
+      echo "------------------------------------------------"
+
+      printf "Delete all %d conflicted files and keep the originals? [Y/n] " "''${#conflicts[@]}"
+      read -r confirm < /dev/tty
+
+      if [[ ! "$confirm" =~ ^[nN]$ ]]; then
+        for conflict_file in "''${conflicts[@]}"; do
+          rm "$conflict_file"
+          echo "✓ Deleted: $conflict_file"
+        done
+      else
+        echo "○ Nothing deleted."
+      fi
+    '';
+  };
 in
 {
   imports = [
@@ -51,6 +79,7 @@ in
 
   environment.systemPackages = with pkgs; [
     st_resolve
+    st_delete
   ];
 
   services.syncthing = {
