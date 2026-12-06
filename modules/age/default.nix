@@ -38,6 +38,12 @@
           key = "backup_nasimov";
           path = "${config.home.homeDirectory}/.age/backup_nasimov.key";
         };
+
+        age_key_blog = {
+          sopsFile = ../../encrypted/age_keys.yaml;
+          key = "blog";
+          path = "${config.home.homeDirectory}/.age/blog.key";
+        };
       };
 
       # Public Keys / Recipients
