@@ -16,20 +16,24 @@ let
     exec ${pkgs.nodejs}/bin/npx -y @iiatlas/hledger-mcp "$@"
   '';
 
+  hmSecrets = config.home-manager.users.benjamin.sops.secrets;
+
   # programs.mcp only takes a literal `url`, which would end up in the store, so
-  # Home Assistant is bridged to stdio instead. URL and token come in as env
-  # files from sops; mcp-proxy picks the token up from API_ACCESS_TOKEN.
+  # Home Assistant is bridged to stdio instead. The secrets are read here rather
+  # than via `env.<var>.file`, since that renders as `{file:...}` in the shared
+  # mcp.json, which only opencode resolves (pi passes it on verbatim).
   homeassistant-mcp = pkgs.writeShellApplication {
     name = "homeassistant-mcp";
     runtimeInputs = [ pkgs.mcp-proxy ];
     text = ''
-      : "''${API_ACCESS_TOKEN:?}"
+      url="$(< ${hmSecrets."homeassistant/url".path})"
+      # mcp-proxy sends this as bearer token; an env var keeps it out of `ps`
+      API_ACCESS_TOKEN="$(< ${hmSecrets."homeassistant/mcp_token".path})"
+      export API_ACCESS_TOKEN
       # INFO logs every request with the full URL, which clients keep in their logs
-      exec mcp-proxy --log-level WARNING --transport streamablehttp "''${HOMEASSISTANT_URL:?}/api/mcp"
+      exec mcp-proxy --log-level WARNING --transport streamablehttp "$url/api/mcp"
     '';
   };
-
-  hmSecrets = config.home-manager.users.benjamin.sops.secrets;
 in
 {
   config = lib.mkIf config.cfg.development.agentic.enable {
@@ -70,13 +74,7 @@ in
           nixos.command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
 
           # Home Assistant's MCP Server integration, authenticated with a long-lived access token
-          home-assistant = {
-            command = lib.getExe homeassistant-mcp;
-            env = {
-              HOMEASSISTANT_URL.file = hmSecrets."homeassistant/url".path;
-              API_ACCESS_TOKEN.file = hmSecrets."homeassistant/mcp_token".path;
-            };
-          };
+          home-assistant.command = lib.getExe homeassistant-mcp;
         };
       };
     };
