@@ -14,7 +14,6 @@
     ../modules/supernote.nix
     ../modules/marktext.nix
     ../modules/screenshots.nix
-    ../modules/nextcloud-caldav.nix
   ];
 
   config = lib.mkIf config.cfg.office.enable {
