@@ -634,6 +634,31 @@ in
       };
     };
 
+    ###############
+    ## Syncthing ##
+    ###############
+    syncthing = {
+      enable = mkOption {
+        type = types.bool;
+        default = true;
+        description = "Run Syncthing with the devices and folders declared in modules/syncthing.nix.";
+      };
+
+      folders = {
+        notes.path = mkOption {
+          type = types.str;
+          default = "/home/benjamin/notes";
+          description = "Local path of the synced Notes folder.";
+        };
+
+        wallpapers.path = mkOption {
+          type = types.str;
+          default = "/home/benjamin/Pictures/wallpapers";
+          description = "Local path of the synced Wallpapers folder.";
+        };
+      };
+    };
+
     #########
     ## Uni ##
     #########

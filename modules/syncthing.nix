@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   activeUsers,
   ...
@@ -74,47 +75,72 @@ let
   };
 in
 {
-  imports = [
-  ];
 
-  environment.systemPackages = with pkgs; [
-    st_resolve
-    st_delete
-  ];
+  config = lib.mkIf config.cfg.syncthing.enable {
+    environment.systemPackages = with pkgs; [
+      st_resolve
+      st_delete
+    ];
 
-  services.syncthing = {
-    enable = true;
-    user = "benjamin";
-    dataDir = "/home/benjamin/.config/syncthing";
-    configDir = "/home/benjamin/.config/syncthing";
-    # Devices/folders are managed via the GUI; the default (true) deletes them on every start.
-    overrideDevices = false;
-    overrideFolders = false;
-    settings = {
-      gui = {
-        insecureSkipHostcheck = true;
+    services.syncthing = {
+      enable = true;
+      user = "benjamin";
+      dataDir = "/home/benjamin/.config/syncthing";
+      configDir = "/home/benjamin/.config/syncthing";
+      # overrideDevices/overrideFolders stay true: anything not declared here is removed on start.
+      settings = {
+        gui = {
+          insecureSkipHostcheck = true;
+        };
+        devices = {
+          rhodos.id = "FSA7VP5-DNMVSJZ-M7GHF5Y-PMNUN6Z-GZ5AW4N-Z4QJ662-QGYMDA5-JEFJOQ7";
+          makedon.id = "LMJFM3O-S5CWTSE-2OPPN55-E5RAFTT-Y5ATRU6-7ZWNZL6-FB6JYAI-QTU4OQE";
+          nasimov.id = "GAQCB7W-J4LRXQ4-C6BZRQB-LNE64Z7-M3Z7C3P-UX6HQDV-K5A7TLR-X234YQF";
+          "Pixel 10 Pro".id = "EVYNVYE-Z5AAKRA-TIIULRW-WTCDBKV-2ZLIIOJ-DECEUW2-J264G4X-ONLTNAJ";
+        };
+        folders = {
+          # IDs must match the existing ones so peers keep treating them as the same folder.
+          "j9xha-qhtga" = {
+            label = "Notes";
+            path = config.cfg.syncthing.folders.notes.path;
+            devices = [
+              "rhodos"
+              "makedon"
+              "nasimov"
+              "Pixel 10 Pro"
+            ];
+          };
+          "ztrvs-tm5zy" = {
+            label = "Wallpapers";
+            path = config.cfg.syncthing.folders.wallpapers.path;
+            devices = [
+              "rhodos"
+              "makedon"
+              "nasimov"
+            ];
+          };
+        };
+      };
+    };
+
+    networking.hosts = {
+      # probably this is not needed because modern browsers will resolve all *.localhost urls to localhost
+      "127.0.0.1" = [ "syncthing.localhost" ];
+    };
+
+    services.nginx = {
+      virtualHosts."syncthing.localhost" = {
+        listen = [
+          {
+            addr = "127.0.0.1";
+            port = 80;
+          }
+        ];
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:8384";
+          proxyWebsockets = true;
+        };
       };
     };
   };
-
-  networking.hosts = {
-    # probably this is not needed because modern browsers will resolve all *.localhost urls to localhost
-    "127.0.0.1" = [ "syncthing.localhost" ];
-  };
-
-  services.nginx = {
-    virtualHosts."syncthing.localhost" = {
-      listen = [
-        {
-          addr = "127.0.0.1";
-          port = 80;
-        }
-      ];
-      locations."/" = {
-        proxyPass = "http://127.0.0.1:8384";
-        proxyWebsockets = true;
-      };
-    };
-  };
-
 }
