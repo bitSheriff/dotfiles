@@ -973,6 +973,20 @@ with lib;
         };
       };
 
+      simplex = {
+        enable = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Install SimpleX Chat desktop (modules/simplex.nix).";
+        };
+
+        linkMobilePort = mkOption {
+          type = types.port;
+          default = 5226;
+          description = "TCP port opened for linking the SimpleX mobile app to this desktop. Set the same port in the app.";
+        };
+      };
+
       mail = {
         thunderbird = {
           enable = mkOption {

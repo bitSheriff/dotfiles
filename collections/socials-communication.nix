@@ -9,6 +9,7 @@
     ./../modules/irc.nix
     ./../modules/matrix.nix
     ./../modules/meshtastic.nix
+    ./../modules/simplex.nix
     ./../modules/thunderbird.nix
   ];
 

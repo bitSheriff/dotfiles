@@ -236,6 +236,7 @@
       signal.enable = true;
       matrix.enable = true;
       mumble.enable = true;
+      simplex.enable = true;
       mail.tuta.enable = true;
       mail.thunderbird.enable = true;
     };
