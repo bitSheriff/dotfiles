@@ -603,6 +603,14 @@ in
           description = "Install Stirling-PDF";
         };
       };
+
+      super-productivity = {
+        enable = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Install Super-Productivity";
+        };
+      };
     };
 
     ############

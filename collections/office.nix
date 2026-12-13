@@ -53,6 +53,7 @@
       ++ lib.optionals config.cfg.office.typora.enable [ typora ]
       ++ lib.optionals config.cfg.office.apostrophe.enable [ apostrophe ]
       ++ lib.optionals config.cfg.office.stirling-pdf.enable [ stirling-pdf-desktop ]
+      ++ lib.optionals config.cfg.office.super-productivity.enable [ super-productivity ]
       ++ lib.optionals config.cfg.office.korganizer.enable [
         kdePackages.korganizer # Calendar and more
         kdePackages.akonadi # needed for korganizer
