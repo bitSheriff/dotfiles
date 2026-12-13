@@ -25,7 +25,7 @@ in
       programs.opencode = {
         enable = true;
 
-        # The keys are handed to opencode only (see nix-lib/with-secrets.nix)
+        # The keys are handed to opencode only (see .nix/with-secrets.nix)
         # rather than exported in the shell. This also covers the
         # opencode-web service below, which never saw the shell's exports.
         package = withSecrets {

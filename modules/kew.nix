@@ -182,19 +182,20 @@ let
   '';
 in
 {
-  imports = [ ];
 
-  environment.systemPackages = with pkgs; [ kew ];
+  config = lib.mkIf config.cfg.multimedia.enable {
+    environment.systemPackages = with pkgs; [ kew ];
 
-  ##################
-  ## HOME MANAGER ##
-  ##################
-  home-manager.users.benjamin =
-    { config, ... }:
-    lib.mkIf (lib.elem "benjamin" activeUsers) {
+    ##################
+    ## HOME MANAGER ##
+    ##################
+    home-manager.users.benjamin =
+      { config, ... }:
+      lib.mkIf (lib.elem "benjamin" activeUsers) {
 
-      xdg.configFile = {
-        "kew/kewrc".text = kewrc;
+        xdg.configFile = {
+          "kew/kewrc".text = kewrc;
+        };
       };
-    };
+  };
 }

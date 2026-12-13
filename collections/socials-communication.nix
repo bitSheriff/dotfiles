@@ -2,29 +2,21 @@
   config,
   pkgs,
   lib,
-  activeUsers,
   ...
 }:
-let
-in
 {
   imports = [
     ./../modules/irc.nix
+    ./../modules/matrix.nix
     ./../modules/meshtastic.nix
     ./../modules/thunderbird.nix
   ];
 
   environment.systemPackages =
     with pkgs;
-    [
-    ]
-    ++ lib.optionals config.cfg.communication.signal.enable [
+    lib.optionals config.cfg.communication.signal.enable [
       signal-desktop # chat without Mark Zuckerberg
       signal-cli
-      # siggy # terminal-based Signal client (via overlay)
-    ]
-    ++ lib.optionals config.cfg.communication.matrix.enable [
-      cinny-desktop # beautiful matrix chat client
     ]
     ++ lib.optionals config.cfg.communication.mumble.enable [
       mumble # low latency voice rooms
@@ -37,11 +29,4 @@ in
     ++ lib.optionals config.cfg.communication.mail.tuta.enable [
       tutanota-desktop # secure encrypted email
     ];
-
-  ##################
-  ## HOME MANAGER ##
-  ##################
-  home-manager.users.benjamin = lib.mkIf (lib.elem "benjamin" activeUsers) {
-  };
-
 }

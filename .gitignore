@@ -26,3 +26,6 @@ configuration/.config/quickshell/noctalia-shell
 /configuration/.config/zed/themes/noctalia.json
 /.antigravitycli
 /result
+
+# Claude Code local settings
+.claude/settings.local.json

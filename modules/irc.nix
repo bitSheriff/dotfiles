@@ -7,7 +7,6 @@
   ...
 }:
 {
-  imports = [ ];
 
   environment.systemPackages = with pkgs; [ ];
 
@@ -31,30 +30,6 @@
               runtime.backend.hardware = "best";
               font.size = lib.mkForce (osConfig.cfg.stylix.fontsize + 2);
               servers = {
-                # liberachat = {
-                #   server = "irc.libera.chat";
-                #   channels = [
-                #     "#halloy"
-                #     "#nixos"
-                #     "#technicalrenaissance" # Joshua Blais Community
-                #   ];
-                #   nickname = "bitSheriff";
-                #   alt_nicks = [
-                #     "bitSheriff_"
-                #     "bitSheriff__"
-                #   ];
-                #
-                #   # Authentication with SSL
-                #   sasl.external = {
-                #     cert = "${config.sops.secrets.irc_libera_cert.path}";
-                #     key = "${config.sops.secrets.irc_libera_key.path}";
-                #   };
-                #   # send messages on sever connect event
-                #   on_connect = [
-                #     "/mode bitSheriff +x" # hide your IP
-                #   ];
-                # };
-
                 soju = {
                   server = "irc.lowlevelkings.xyz";
                   nickname = "bitSheriff";
@@ -108,14 +83,6 @@
 
           # Secret defined inside Home Manager
           sops.secrets = {
-            irc_libera_cert = {
-              sopsFile = ../secrets/secrets.yaml;
-              key = "irc/liberachat/cert";
-            };
-            irc_libera_key = {
-              sopsFile = ../secrets/secrets.yaml;
-              key = "irc/liberachat/key";
-            };
             irc_twitch_banschomin = {
               sopsFile = ../secrets/secrets.yaml;
               key = "irc/twitch/banschomin";

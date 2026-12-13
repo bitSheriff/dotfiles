@@ -44,7 +44,6 @@
     in
     {
       imports = [
-        inputs.agenix.homeManagerModules.default
         inputs.sops-nix.homeManagerModules.sops
       ];
 
@@ -157,7 +156,6 @@
 
       ##### SOPS #####
       home.packages = [ pkgs.sops ];
-      age.identityPaths = [ "~/.age" ];
 
       sops = {
         defaultSopsFile = ../secrets/secrets.yaml;
@@ -198,7 +196,7 @@
 
       # load the data from the files into environment variables
       # (the opencode and pi keys are handed to those programs only, see
-      # ../nix-lib/with-secrets.nix)
+      # ../.nix/with-secrets.nix)
       programs.zsh.initContent = ''
         export GITHUB_TOKEN="$(cat ${config.sops.secrets."access/github".path})"
       '';

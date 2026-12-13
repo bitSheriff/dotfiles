@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   jour = import ./jour.nix { inherit pkgs; };
@@ -9,11 +14,13 @@ let
   memo = import ./memo.nix { inherit pkgs; };
 in
 {
-  environment.systemPackages = [
-    jour
-    todo
-    todo-list
-    notes
-  ]
-  ++ memo;
+  config = lib.mkIf config.cfg.office.enable {
+    environment.systemPackages = [
+      jour
+      todo
+      todo-list
+      notes
+    ]
+    ++ memo;
+  };
 }

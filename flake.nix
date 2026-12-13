@@ -12,9 +12,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    agenix.url = "github:ryantm/agenix";
-    sops-nix.url = "github:Mic92/sops-nix";
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nvf = {
       url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -45,10 +50,16 @@
     };
 
     # Monitor Configurator for Hyprland
-    monique.url = "github:ToRvaLDz/monique";
+    monique = {
+      url = "github:ToRvaLDz/monique";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # git-today
-    git-today.url = "github:bitSheriff/git-today";
+    git-today = {
+      url = "github:bitSheriff/git-today";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # calinator, calendar for the terminal
     calinator = {
@@ -57,7 +68,10 @@
     };
 
     # my own flakes
-    my-flakes.url = "github:bitSheriff/my-flakes";
+    my-flakes = {
+      url = "github:bitSheriff/my-flakes";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # treefmt-nix for formatting
     treefmt-nix = {
@@ -102,12 +116,12 @@
 
       # The bootstrap script, runnable without an installed system:
       # `nix run github:bitSheriff/dotfiles#nixos-anywhere` (e.g. from the
-      # NixOS installer). See ./scrips.nix. Linux only, its install tools
+      # NixOS installer). See ./.nix/scripts.nix. Linux only, its install tools
       # don't exist on darwin.
       packages =
         nixpkgs.lib.genAttrs (builtins.filter (nixpkgs.lib.hasSuffix "-linux") supportedSystems)
           (system: {
-            inherit (import ./.nix/scrips.nix { pkgs = nixpkgs.legacyPackages.${system}; })
+            inherit (import ./.nix/scripts.nix { pkgs = nixpkgs.legacyPackages.${system}; })
               nixos-anywhere
               sops-update-keys
               sops-rotate-keys
@@ -118,7 +132,7 @@
       apps = forAllSystems (
         system:
         let
-          scripts = import ./.nix/scrips.nix { pkgs = nixpkgs.legacyPackages.${system}; };
+          scripts = import ./.nix/scripts.nix { pkgs = nixpkgs.legacyPackages.${system}; };
         in
         {
           update-keys = {
@@ -153,124 +167,60 @@
         formatting = treefmtEval.${system}.config.build.check self;
       });
 
-      nixosConfigurations = {
+      nixosConfigurations =
+        let
+          mkHost =
+            {
+              name,
+              extraModules ? [ ],
+            }:
+            nixpkgs.lib.nixosSystem {
+              specialArgs = {
+                inherit inputs;
+                activeUsers = [ "benjamin" ];
+                dotfiles_path = "/home/benjamin/code/dotfiles";
+              };
+              modules = extraModules ++ [
+                home-manager.nixosModules.home-manager
+                nvf.nixosModules.default
+                disko.nixosModules.disko
+                inputs.stylix.nixosModules.stylix
+                # Feature flags (cfg.*)
+                ./cfg.nix
+                ./hosts/${name}
+                { nixpkgs.overlays = [ (import ./overlays inputs) ]; }
+                (
+                  {
+                    activeUsers,
+                    inputs,
+                    ...
+                  }:
+                  {
+                    imports = [
+                      (nixpkgs.lib.optionalAttrs (nixpkgs.lib.elem "benjamin" activeUsers) (import ./users/benjamin.nix))
+                      (nixpkgs.lib.optionalAttrs (nixpkgs.lib.elem "guest" activeUsers) (import ./users/guest.nix))
+                    ];
+                    home-manager.useGlobalPkgs = true;
+                    home-manager.useUserPackages = true;
+                    home-manager.backupFileExtension = "backup";
+                    home-manager.extraSpecialArgs = { inherit inputs activeUsers; };
+                  }
+                )
+              ];
+            };
+        in
+        {
+          # Desktop
+          rhodos = mkHost { name = "rhodos"; };
 
-        #############  DESKTOP  #############
-        rhodos = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            activeUsers = [ "benjamin" ];
-            dotfiles_path = "/home/benjamin/code/dotfiles";
+          # Framework Laptop 13"
+          delos = mkHost {
+            name = "delos";
+            extraModules = [ nixos-hardware.nixosModules.framework-13-7040-amd ];
           };
-          modules = [
-            home-manager.nixosModules.home-manager
-            nvf.nixosModules.default
-            disko.nixosModules.disko
-            inputs.stylix.nixosModules.stylix
-            # Feature flags (cfg.*)
-            ./cfg.nix
-            # Host Configuration
-            ./hosts/rhodos
-            # Overlays
-            { nixpkgs.overlays = [ (import ./overlays inputs) ]; }
-            (
-              {
-                activeUsers,
-                inputs,
-                ...
-              }:
-              {
-                imports = [
-                  (nixpkgs.lib.optionalAttrs (nixpkgs.lib.elem "benjamin" activeUsers) (import ./users/benjamin.nix))
-                  (nixpkgs.lib.optionalAttrs (nixpkgs.lib.elem "guest" activeUsers) (import ./users/guest.nix))
-                ];
-                home-manager.useGlobalPkgs = true;
-                home-manager.useUserPackages = true;
-                home-manager.backupFileExtension = "backup";
-                home-manager.extraSpecialArgs = { inherit inputs activeUsers; };
-              }
-            )
-          ];
-        };
 
-        #############  FRAMEWORK LAPTOP 13"  #############
-        delos = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            activeUsers = [ "benjamin" ];
-            dotfiles_path = "/home/benjamin/code/dotfiles";
-          };
-          modules = [
-            nixos-hardware.nixosModules.framework-13-7040-amd
-            home-manager.nixosModules.home-manager
-            nvf.nixosModules.default
-            disko.nixosModules.disko
-            inputs.stylix.nixosModules.stylix
-            # Feature flags (cfg.*)
-            ./cfg.nix
-            # Host Configuration
-            ./hosts/delos
-            # Overlays
-            { nixpkgs.overlays = [ (import ./overlays inputs) ]; }
-            (
-              {
-                activeUsers,
-                inputs,
-                ...
-              }:
-              {
-                imports = [
-                  (nixpkgs.lib.optionalAttrs (nixpkgs.lib.elem "benjamin" activeUsers) (import ./users/benjamin.nix))
-                  (nixpkgs.lib.optionalAttrs (nixpkgs.lib.elem "guest" activeUsers) (import ./users/guest.nix))
-                ];
-                home-manager.useGlobalPkgs = true;
-                home-manager.useUserPackages = true;
-                home-manager.backupFileExtension = "backup";
-                home-manager.extraSpecialArgs = { inherit inputs activeUsers; };
-              }
-            )
-          ];
+          # Lenovo Legion
+          makedon = mkHost { name = "makedon"; };
         };
-
-        #############  LENOVO LEGION  #############
-        makedon = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            activeUsers = [ "benjamin" ];
-            dotfiles_path = "/home/benjamin/code/dotfiles";
-          };
-          modules = [
-            home-manager.nixosModules.home-manager
-            nvf.nixosModules.default
-            disko.nixosModules.disko
-            inputs.stylix.nixosModules.stylix
-            # Feature flags (cfg.*)
-            ./cfg.nix
-            # Host Configuration
-            ./hosts/makedon
-            # Overlays
-            { nixpkgs.overlays = [ (import ./overlays inputs) ]; }
-            (
-              {
-                activeUsers,
-                inputs,
-                ...
-              }:
-              {
-                imports = [
-                  (nixpkgs.lib.optionalAttrs (nixpkgs.lib.elem "benjamin" activeUsers) (import ./users/benjamin.nix))
-                  (nixpkgs.lib.optionalAttrs (nixpkgs.lib.elem "guest" activeUsers) (import ./users/guest.nix))
-                ];
-                home-manager.useGlobalPkgs = true;
-                home-manager.useUserPackages = true;
-                home-manager.backupFileExtension = "backup";
-                home-manager.extraSpecialArgs = { inherit inputs activeUsers; };
-              }
-            )
-          ];
-        };
-
-        #############  #############  #############
-      };
     };
 }

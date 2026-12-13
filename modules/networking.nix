@@ -29,7 +29,6 @@ in
   networking.firewall = {
     allowedTCPPorts = [
       22
-      # 1701 # weylus
     ];
     allowedUDPPortRanges = [
       {

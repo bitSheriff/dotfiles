@@ -1,6 +1,6 @@
 # Everyday shell helper scripts, as plain derivations. Unrelated to this
 # repository itself; for scripts that manage this dotfiles flake (bootstrap,
-# secrets rotation, phone setup), see ../../scrips.nix instead.
+# secrets rotation, phone setup), see ../../.nix/scripts.nix instead.
 #
 # Mirrors the pattern used by ../hledger/scripts.nix: this file takes only
 # `pkgs` and returns packages, keeping the scripts self-contained and
@@ -60,7 +60,7 @@
   '';
 
   encrypted_memo = pkgs.writeShellScriptBin "encrypted_memo" ''
-    JOURNAL=~/notes/Journal/Entries/Daily/$(date +"%F").md
+    JOURNAL="''${JOURNAL_DAILY_PATH:-$HOME/notes/Journal/Daily}/$(date +"%F").md"
     if [ $# -gt 0 ]; then
         input="$*"
     else
@@ -89,7 +89,6 @@
         [todo]="todo"
         [wifi]="sudo impala"
         [pass]="pass"
-        [todo]="todo"
         [todo-list]="todo-list --tui"
     )
 

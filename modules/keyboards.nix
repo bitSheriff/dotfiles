@@ -6,8 +6,6 @@
 }:
 
 {
-  imports = [
-  ];
 
   hardware.keyboard.zsa.enable = true;
 

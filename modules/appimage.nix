@@ -6,8 +6,6 @@
 }:
 
 {
-  imports = [
-  ];
 
   environment.systemPackages = with pkgs; [
     appimage-run

@@ -10,8 +10,6 @@ let
   music_dir = "/home/benjamin/Music";
 in
 {
-  imports = [
-  ];
 
   config = lib.mkIf config.cfg.multimedia.mpd.enable {
     environment.systemPackages = with pkgs; [

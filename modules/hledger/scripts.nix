@@ -549,7 +549,8 @@ rec {
     };
 
   hl-update-prices = pkgs.writeShellScriptBin "hl-update-prices" ''
-    PRICEHIST="${pkgs.pricehist}/bin/pricehist" # will install pricehist if not found in systemPackages
+    : "''${LEDGER_PATH:?LEDGER_PATH is not set}"
+    PRICEHIST="${pkgs.pricehist}/bin/pricehist"
 
     update_currencies() {
       echo "Getting Dollar Price"

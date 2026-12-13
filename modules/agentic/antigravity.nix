@@ -7,8 +7,6 @@
   ...
 }:
 {
-  imports = [
-  ];
 
   config = lib.mkIf config.cfg.development.agentic.antigravity.enable {
     environment.systemPackages = with pkgs; [

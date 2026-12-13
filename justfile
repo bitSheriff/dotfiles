@@ -6,7 +6,7 @@ default:
     just --choose
 
 # build the phone config (inside nix-on-droid) or install its F-Droid apps
-# over ADB (anywhere else); see setup-android in scrips.nix for the logic.
+# over ADB (anywhere else); see setup-android in scripts.nix for the logic.
 android:
     DOTFILES_DIR={{ justfile_directory() }} nix run {{ justfile_directory() }}#setup-android
 

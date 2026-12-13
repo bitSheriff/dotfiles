@@ -34,17 +34,6 @@ let
       # Prefix key to enter prefix mode. Examples: "ctrl+b", "f12", "esc", "-".
       prefix = "ctrl+b";
 
-      # Prefix-mode actions (uncomment/edit to override defaults).
-      # Custom commands (array of tables). type = shell | pane | popup.
-      # command = [
-      #   {
-      #     key = "prefix+alt+g";
-      #     type = "popup";
-      #     command = "lazygit";
-      #     width = "80%";
-      #     height = "80%";
-      #   }
-      # ];
     };
 
     ui = {
@@ -109,8 +98,6 @@ let
   };
 in
 {
-  imports = [
-  ];
 
   config = lib.mkIf config.cfg.development.agentic.enable {
     environment.systemPackages = with pkgs; [

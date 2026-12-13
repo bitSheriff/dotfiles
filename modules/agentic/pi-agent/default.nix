@@ -34,8 +34,6 @@ let
   sopsSecrets = config.home-manager.users.benjamin.sops.secrets;
 in
 {
-  imports = [
-  ];
 
   config = lib.mkIf config.cfg.development.agentic.pi-coding-agent.enable {
     environment.systemPackages = with pkgs; [
@@ -48,7 +46,7 @@ in
       programs.pi-coding-agent = {
         enable = true;
 
-        # The key is handed to pi only (see nix-lib/with-secrets.nix) rather than
+        # The key is handed to pi only (see .nix/with-secrets.nix) rather than
         # exported in the shell.
         package = withSecrets {
           pkg = pkgs.pi-coding-agent;

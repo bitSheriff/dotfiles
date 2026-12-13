@@ -14,7 +14,6 @@ let
 in
 {
   imports = [
-    inputs.agenix.nixosModules.default
     inputs.sops-nix.nixosModules.sops
   ];
 
@@ -36,10 +35,6 @@ in
 
       "nix_cache_priv" = {
         key = "nix/cache/rhodos/priv";
-      };
-
-      codeberg_runner_token = {
-        key = "access_token/forgejo_runner/codeberg/token";
       };
 
       # root needs this ssh key to update the nix store from known devices (like a private nix cache)

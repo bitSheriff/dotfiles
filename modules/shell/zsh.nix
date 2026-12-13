@@ -12,10 +12,10 @@ let
   # The shell helper scripts themselves live in ./scripts.nix, mirroring
   # ../hledger/scripts.nix. nixos-anywhere and templates manage this
   # dotfiles flake rather than being everyday shell tools, so they live in
-  # ../../scrips.nix instead; still installed here since they're also handy
+  # ../../.nix/scripts.nix instead; still installed here since they're also handy
   # to run by hand.
   scripts = import ./scripts.nix { inherit pkgs; };
-  dotfilesScripts = import ../../.nix/scrips.nix { inherit pkgs; };
+  dotfilesScripts = import ../../.nix/scripts.nix { inherit pkgs; };
 in
 {
   imports = [

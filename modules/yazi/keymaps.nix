@@ -1,8 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  imports = [
-  ];
 
   programs.yazi.settings.keymap = {
     mgr = {

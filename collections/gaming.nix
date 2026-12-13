@@ -10,12 +10,7 @@
   ];
 
   config = lib.mkIf config.cfg.gaming.enable {
-    environment.systemPackages =
-      with pkgs;
-      [
-        mumble # install voice-chat
-      ]
-      ++ lib.optionals config.cfg.gaming.heroic.enable [ heroic ]; # for GOG and EPIC GAMES
+    environment.systemPackages = lib.optionals config.cfg.gaming.heroic.enable [ pkgs.heroic ]; # for GOG and EPIC GAMES
 
     hardware.graphics = {
       enable = true;

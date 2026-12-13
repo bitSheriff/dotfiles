@@ -9,12 +9,11 @@
 #
 with lib;
 
-let
-in
 {
   imports = [
     ./modules/common.nix
     ./modules/hyprland
+    ./modules/forgejo.nix
 
     # Collections
     ./collections/development.nix
@@ -1074,19 +1073,6 @@ in
         type = types.str;
         default = "${pkgs.bat}/bin/bat";
         description = "Default $PAGER.";
-      };
-    };
-
-    #####################################
-    ## Modules (standalone / optional) ##
-    #####################################
-    modules = {
-      latex = {
-        enable = mkOption {
-          type = types.bool;
-          default = false;
-          description = "Install texliveMedium.";
-        };
       };
     };
   };

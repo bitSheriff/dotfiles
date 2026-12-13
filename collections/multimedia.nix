@@ -156,7 +156,6 @@ in
         digest-mp3s
       ]
       ++ lib.optionals config.cfg.multimedia.ebooks.enable [
-        exiftool # read and write metadata
         foliate # ebook reader
         gnome-epub-thumbnailer # render epub thumbnails
       ]

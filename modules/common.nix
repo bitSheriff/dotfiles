@@ -7,8 +7,6 @@
 
 {
   imports = [
-    inputs.agenix.nixosModules.default
-    inputs.sops-nix.nixosModules.sops
     ./nix.nix
     ./age
     ./gpg

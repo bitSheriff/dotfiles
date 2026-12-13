@@ -8,9 +8,6 @@
   ...
 }:
 
-let
-  module_path = "${dotfiles_path}/modules/hyprland";
-in
 {
 
   imports = [

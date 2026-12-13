@@ -21,9 +21,6 @@ let
 in
 {
 
-  imports = [
-  ];
-
   environment.systemPackages = with pkgs; [
     # noctalia itself is installed by the home-manager module below
     # (programs.noctalia, pointed at pkgs.noctalia via `package`)
@@ -145,13 +142,6 @@ in
             }
 
             (lib.mkIf (monitor != null) {
-              # wallpaper = {
-              #   default.path = lib.mkForce "/home/benjamin/Pictures/wallpapers/desktop/classics/Claude.Monet-Cliff.Walk.at.Purville(1882).jpg";
-              #   last.path = "/home/benjamin/Pictures/wallpapers/desktop/classics/Claude.Monet-Cliff.Walk.at.Purville(1882).jpg";
-              #   monitors.${monitor}.path =
-              #     "/home/benjamin/Pictures/wallpapers/desktop/classics/Claude.Monet-Cliff.Walk.at.Purville(1882).jpg";
-              # };
-
               lockscreen_widgets = {
                 widget_order = [ "lockscreen-login-box@${monitor}" ];
                 widget."lockscreen-login-box@${monitor}" = {

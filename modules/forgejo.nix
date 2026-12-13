@@ -7,6 +7,10 @@
 {
   # !!WIP!! does not work yet
   config = lib.mkIf config.cfg.server.forgejo.enable {
+    sops.secrets.codeberg_runner_token = {
+      key = "access_token/forgejo_runner/codeberg/token";
+    };
+
     services.gitea-actions-runner = {
       package = pkgs.forgejo-runner;
       instances.default = {

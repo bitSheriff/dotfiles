@@ -19,7 +19,6 @@
     ./../modules/virtualisation.nix
     ./../modules/tmux.nix
     ./../modules/news.nix
-    ./../modules/matrix.nix
   ];
 
   config = lib.mkIf config.cfg.development.enable {

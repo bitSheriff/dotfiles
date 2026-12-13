@@ -1,18 +1,17 @@
 {
-  config,
   pkgs,
-  inputs,
   ...
 }:
 let
-  unblock_bluetooth = pkgs.writeShellScriptBin "unblock-blueooth" ''
-    sudo rfkill unblock bluetooth
-  '';
+  unblock_bluetooth = pkgs.writeShellApplication {
+    name = "unblock-bluetooth";
+    runtimeInputs = [ pkgs.util-linux ];
+    text = ''
+      sudo rfkill unblock bluetooth
+    '';
+  };
 in
 {
-  imports = [
-  ];
-
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -29,5 +28,4 @@ in
     bluetui # TUI for bluetooth
     unblock_bluetooth
   ];
-
 }

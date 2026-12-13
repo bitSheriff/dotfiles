@@ -3,9 +3,6 @@
   lib,
   ...
 }:
-let
-  inherit (lib) mkForce;
-in
 {
   AppAutoUpdate = false;
   BackgroundAppUpdate = false;

@@ -18,7 +18,6 @@
         yt-dlp # youtube downloader
       ]
       ++ lib.optionals config.cfg.downloaders.qbittorrent.enable [
-        mullvad-vpn # avoid suprise visits
         qbittorrent
       ]
       ++ lib.optionals config.cfg.downloaders.jdownloader.enable [

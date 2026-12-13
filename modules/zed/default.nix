@@ -34,7 +34,6 @@ in
     # System-wide dev tools
     environment.systemPackages = with pkgs; [
       zed-editor
-      nixd
     ];
 
     home-manager.users.benjamin = lib.mkIf (lib.elem "benjamin" activeUsers) {
@@ -174,20 +173,6 @@ in
               location = "inline";
             };
           };
-
-          # SSH Connections
-          # ssh_connections = [
-          #   {
-          #     host = "";
-          #     username = "";
-          #     args = [ ];
-          #     projects = [
-          #       {
-          #         paths = [ "" ];
-          #       }
-          #     ];
-          #   }
-          # ];
 
           # Telemetry
           telemetry = {

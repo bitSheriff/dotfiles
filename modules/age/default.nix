@@ -7,8 +7,6 @@
   ...
 }:
 {
-  imports = [
-  ];
 
   environment.systemPackages = with pkgs; [
     age

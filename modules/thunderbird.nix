@@ -111,7 +111,6 @@ let
     '';
 in
 {
-  imports = [ ];
 
   environment.systemPackages = with pkgs; [ ];
 

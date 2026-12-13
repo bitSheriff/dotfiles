@@ -118,8 +118,6 @@ let
   };
 in
 {
-  imports = [
-  ];
 
   config = lib.mkIf config.cfg.office.marktext.enable {
     environment.systemPackages = with pkgs; [
