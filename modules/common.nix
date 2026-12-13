@@ -21,6 +21,7 @@
     ./sops
     ./keyboards.nix
     ./firefox
+    ./browser-bookmarks
     ./chromium.nix
     ./webapps.nix
     ./stylix

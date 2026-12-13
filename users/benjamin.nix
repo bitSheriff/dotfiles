@@ -168,12 +168,6 @@
             path = "${config.home.homeDirectory}/.face";
           };
 
-          qutebrowser_urls = {
-            sopsFile = ../secrets/qutebrowser_urls.txt;
-            format = "binary";
-            path = "${config.home.homeDirectory}/.config/qutebrowser/bookmarks/urls";
-          };
-
           # API Keys and Access Tokens
           "api/openai" = {
             key = "api_keys/openai";
