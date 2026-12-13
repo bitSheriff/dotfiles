@@ -44,7 +44,7 @@ pkgs.writeShellApplication {
       exit 0
     fi
 
-    SECRETS_FILE="${../../../encrypted/pass.txt}"
+    SECRETS_FILE="${../../../encrypted/pass.toml}"
     QUERY="''${1:-}"
 
     # Seconds until a copied secret is removed from the clipboard again.
@@ -73,7 +73,7 @@ pkgs.writeShellApplication {
     # The file is stored as an opaque binary blob (not structured sops
     # yaml/json) so that key names - which services/logins even exist -
     # aren't leaked in cleartext alongside the encrypted values. The content
-    # itself is plain TOML (easy to hand-edit via \`sops ${../../../encrypted/pass.txt}\`:
+    # itself is plain TOML (easy to hand-edit via \`sops ${../../../encrypted/pass.toml}\`:
     # one [section] per login, no indentation rules), converted to JSON here
     # so the rest of the script can keep using jq.
     DECRYPTED_JSON=$(sops --decrypt --input-type binary --output-type binary "$SECRETS_FILE" | yq -p toml -o json .)
