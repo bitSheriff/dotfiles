@@ -75,7 +75,10 @@ let
   };
   hostName = config.networking.hostName;
   # Hosts with cert/key in secrets/syncthing.yaml; others generate a new identity on first start.
-  hostsWithIdentity = [ "rhodos" ];
+  hostsWithIdentity = [
+    "rhodos"
+    "makedon"
+  ];
   hasIdentity = builtins.elem hostName hostsWithIdentity;
   identitySecret = name: {
     sopsFile = ../secrets/syncthing.yaml;
