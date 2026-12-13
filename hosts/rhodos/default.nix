@@ -196,6 +196,8 @@
 
     };
 
+    homeassistant.agent.enable = true;
+
     privacy.enable = true;
     privacy.tor.enable = true;
     privacy.cryptocurrency.enable = true;

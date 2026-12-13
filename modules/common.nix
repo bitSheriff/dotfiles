@@ -22,6 +22,7 @@
     ./keyboards.nix
     ./firefox
     ./browser-bookmarks
+    ./hass-agent.nix
     ./chromium.nix
     ./webapps.nix
     ./stylix

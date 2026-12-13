@@ -658,6 +658,17 @@ with lib;
       };
     };
 
+    ####################
+    ## Home Assistant ##
+    ####################
+    homeassistant = {
+      agent.enable = mkOption {
+        type = types.bool;
+        default = false;
+        description = "Report this machine to Home Assistant with go-hass-agent (modules/hass-agent.nix).";
+      };
+    };
+
     #########
     ## Uni ##
     #########
