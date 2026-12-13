@@ -51,38 +51,38 @@
 
       sops.secrets = {
         ssh_hosts = {
-          sopsFile = ../encrypted/ssh_hosts.txt;
+          sopsFile = ../secrets/ssh_hosts.txt;
           format = "binary";
           path = "${config.home.homeDirectory}/.ssh/hosts";
         };
 
         # Only the private half of each key is stored in sops
         ssh_key_private = {
-          sopsFile = ../encrypted/ssh_keys.yaml;
+          sopsFile = ../secrets/ssh_keys.yaml;
           key = "private/priv";
           path = "${config.home.homeDirectory}/.ssh/private";
         };
 
         ssh_key_uni = {
-          sopsFile = ../encrypted/ssh_keys.yaml;
+          sopsFile = ../secrets/ssh_keys.yaml;
           key = "uni/priv";
           path = "${config.home.homeDirectory}/.ssh/uni";
         };
 
         ssh_key_work = {
-          sopsFile = ../encrypted/ssh_keys.yaml;
+          sopsFile = ../secrets/ssh_keys.yaml;
           key = "work/priv";
           path = "${config.home.homeDirectory}/.ssh/work";
         };
 
         ssh_key_borg_multiHosts = {
-          sopsFile = ../encrypted/ssh_keys.yaml;
+          sopsFile = ../secrets/ssh_keys.yaml;
           key = "borg/multi_hosts";
           path = "${config.home.homeDirectory}/.ssh/borg/multi_hosts";
         };
 
         ssh_key_borg_nasimov = {
-          sopsFile = ../encrypted/ssh_keys.yaml;
+          sopsFile = ../secrets/ssh_keys.yaml;
           key = "borg/nasimov";
           path = "${config.home.homeDirectory}/.ssh/borg/nasimov";
         };

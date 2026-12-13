@@ -109,19 +109,19 @@
           # Secret defined inside Home Manager
           sops.secrets = {
             irc_libera_cert = {
-              sopsFile = ../encrypted/secrets.yaml;
+              sopsFile = ../secrets/secrets.yaml;
               key = "irc/liberachat/cert";
             };
             irc_libera_key = {
-              sopsFile = ../encrypted/secrets.yaml;
+              sopsFile = ../secrets/secrets.yaml;
               key = "irc/liberachat/key";
             };
             irc_twitch_banschomin = {
-              sopsFile = ../encrypted/secrets.yaml;
+              sopsFile = ../secrets/secrets.yaml;
               key = "irc/twitch/banschomin";
             };
             irc_soju_password = {
-              sopsFile = ../encrypted/secrets.yaml;
+              sopsFile = ../secrets/secrets.yaml;
               key = "irc/soju/password";
             };
           };

@@ -45,8 +45,8 @@ let
   # The encrypted files go into the store as-is; that is fine, they are
   # ciphertext. sops picks the format from the extension, which the store path
   # keeps: .yaml for the keys, .txt (= binary) for the hosts file.
-  sshKeysFile = ../../encrypted/ssh_keys.yaml;
-  sshHostsFile = ../../encrypted/ssh_hosts.txt;
+  sshKeysFile = ../../secrets/ssh_keys.yaml;
+  sshHostsFile = ../../secrets/ssh_hosts.txt;
 
   sopsBin = "${pkgs.sops}/bin/sops";
   sshKeygenBin = "${pkgs.openssh}/bin/ssh-keygen";
@@ -57,7 +57,7 @@ in
     age # age-keygen for the one-time key setup, and for `pass`-style ad-hoc use
   ];
 
-  # So `sops edit encrypted/...` works from the dotfiles clone on the phone
+  # So `sops edit secrets/...` works from the dotfiles clone on the phone
   # too, without spelling the key path out every time.
   environment.sessionVariables.SOPS_AGE_KEY_FILE = ageKeyFile;
 

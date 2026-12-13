@@ -74,11 +74,11 @@ let
     '';
   };
   hostName = config.networking.hostName;
-  # Hosts with cert/key in encrypted/syncthing.yaml; others generate a new identity on first start.
+  # Hosts with cert/key in secrets/syncthing.yaml; others generate a new identity on first start.
   hostsWithIdentity = [ "rhodos" ];
   hasIdentity = builtins.elem hostName hostsWithIdentity;
   identitySecret = name: {
-    sopsFile = ../encrypted/syncthing.yaml;
+    sopsFile = ../secrets/syncthing.yaml;
     key = "${hostName}/${name}";
   };
 in

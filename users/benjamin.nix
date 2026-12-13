@@ -160,18 +160,18 @@
       age.identityPaths = [ "~/.age" ];
 
       sops = {
-        defaultSopsFile = ../encrypted/secrets.yaml;
+        defaultSopsFile = ../secrets/secrets.yaml;
         age.keyFile = osConfig.sops.age.keyFile;
 
         secrets = {
           profile_picture = {
-            sopsFile = ../encrypted/.face.enc;
+            sopsFile = ../secrets/.face.enc;
             format = "binary";
             path = "${config.home.homeDirectory}/.face";
           };
 
           qutebrowser_urls = {
-            sopsFile = ../encrypted/qutebrowser_urls.txt;
+            sopsFile = ../secrets/qutebrowser_urls.txt;
             format = "binary";
             path = "${config.home.homeDirectory}/.config/qutebrowser/bookmarks/urls";
           };

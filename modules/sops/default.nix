@@ -26,7 +26,7 @@ in
   sops = {
     age.keyFile = "/home/benjamin/.age/${config.networking.hostName}.key";
 
-    defaultSopsFile = ../../encrypted/secrets.yaml;
+    defaultSopsFile = ../../secrets/secrets.yaml;
     secrets = {
       # User passwords
       user-benjamin = lib.mkIf (lib.elem "benjamin" activeUsers) {
@@ -44,7 +44,7 @@ in
 
       # root needs this ssh key to update the nix store from known devices (like a private nix cache)
       root_ssh_key = {
-        sopsFile = ../../encrypted/ssh_keys.yaml;
+        sopsFile = ../../secrets/ssh_keys.yaml;
         key = "root/priv";
         path = "/root/.ssh/id_ed25519";
         owner = "root";

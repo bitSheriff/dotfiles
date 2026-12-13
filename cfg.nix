@@ -873,13 +873,13 @@ in
                 passphraseKey = mkOption {
                   type = types.str;
                   default = "borg/encryption_keys/multi_hosts";
-                  description = "Key inside encrypted/secrets.yaml holding the repository passphrase.";
+                  description = "Key inside secrets/secrets.yaml holding the repository passphrase.";
                 };
 
                 sshKey = mkOption {
                   type = types.str;
                   default = "borg/multi_hosts";
-                  description = "Key inside encrypted/ssh_keys.yaml holding the SSH key for this repository.";
+                  description = "Key inside secrets/ssh_keys.yaml holding the SSH key for this repository.";
                 };
               };
             }

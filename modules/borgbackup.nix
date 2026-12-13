@@ -161,14 +161,14 @@ in
       lib.concatLists (
         lib.mapAttrsToList (name: repo: [
           (lib.nameValuePair (passSecret name) {
-            sopsFile = ../encrypted/secrets.yaml;
+            sopsFile = ../secrets/secrets.yaml;
             key = repo.passphraseKey;
             owner = "root";
             group = "root";
             mode = "0400";
           })
           (lib.nameValuePair (sshSecret name) {
-            sopsFile = ../encrypted/ssh_keys.yaml;
+            sopsFile = ../secrets/ssh_keys.yaml;
             key = repo.sshKey;
             owner = "root";
             group = "root";

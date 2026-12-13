@@ -65,7 +65,7 @@ while it does so; several quiet minutes is normal, not a hang. Two things help:
 ## SSH keys from sops
 
 The same `private`, `uni` and `work` keys as on the desktop, from
-`encrypted/ssh_keys.yaml`, plus the shared host list as `~/.ssh/hosts`.
+`secrets/ssh_keys.yaml`, plus the shared host list as `~/.ssh/hosts`.
 `ssh.nix` decrypts them with plain `sops` during `nix-on-droid switch`;
 sops-nix is not used because its home-manager module relies on a systemd user
 service, and nix-on-droid has none (details in the file header).
@@ -82,7 +82,7 @@ Add the printed public key to `.sops.yaml` as `&android` and list it under
 `creation_rules`, then on a machine that already holds a key:
 
 ```sh
-nix run .#update-keys   # re-encrypts encrypted/* for the new recipient
+nix run .#update-keys   # re-encrypts secrets/* for the new recipient
 git commit -am "[sops] android recipient" && git push
 ```
 

@@ -32,7 +32,7 @@
       (
         { config, ... }:
         let
-          # sops paths inside ../../encrypted/gpg_keys.yaml, one per armored key
+          # sops paths inside ../../secrets/gpg_keys.yaml, one per armored key
           # block. Own keys as `gpg --export-secret-keys --armor` (that export
           # carries the public half too), contacts as `gpg --export --armor`.
           keys = [
@@ -80,7 +80,7 @@
             map (
               k:
               lib.nameValuePair (secretName k) {
-                sopsFile = ../../encrypted/gpg_keys.yaml;
+                sopsFile = ../../secrets/gpg_keys.yaml;
                 key = k;
               }
             ) keys

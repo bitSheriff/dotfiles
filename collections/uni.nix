@@ -54,17 +54,17 @@ in
       sops.secrets = {
         "uni/email" = {
           key = "tiss/email";
-          sopsFile = ../encrypted/uni.yaml;
+          sopsFile = ../secrets/uni.yaml;
         };
 
         "uni/password" = {
           key = "tiss/password";
-          sopsFile = ../encrypted/uni.yaml;
+          sopsFile = ../secrets/uni.yaml;
         };
 
         "uni/otp_secret" = {
           key = "tiss/otp_secret";
-          sopsFile = ../encrypted/uni.yaml;
+          sopsFile = ../secrets/uni.yaml;
         };
       };
     };

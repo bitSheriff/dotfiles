@@ -1,6 +1,6 @@
 # Key Rotation
 
-How to replace an age key that sops uses for everything in `encrypted/`.
+How to replace an age key that sops uses for everything in `secrets/`.
 
 ## Which key is where
 
@@ -75,13 +75,13 @@ nix run .#rotate-keys    # sops -r -i: a fresh data key for every file
 `updatekeys` switches the recipients. `rotate` replaces the data key; without
 it the old key could still open the new versions, because the data key it
 unlocked in the git history would be unchanged. Both scripts cover
-`encrypted/.face.enc` as well, so check with `grep -c recipient` on the
+`secrets/.face.enc` as well, so check with `grep -c recipient` on the
 dotfile if in doubt.
 
 ### 5. Check that the new key alone is enough
 
 ```sh
-for f in encrypted/* encrypted/.face.enc; do
+for f in secrets/* secrets/.face.enc; do
   SOPS_AGE_KEY_FILE=~/.age/<host>-new.key sops -d "$f" >/dev/null && echo "ok $f"
 done
 ```

@@ -62,13 +62,13 @@ in
       {
         name = "${id}_ssid";
         value = {
-          sopsFile = ../encrypted/wifi_credentials.yaml;
+          sopsFile = ../secrets/wifi_credentials.yaml;
         };
       }
       {
         name = "${id}_psk";
         value = {
-          sopsFile = ../encrypted/wifi_credentials.yaml;
+          sopsFile = ../secrets/wifi_credentials.yaml;
         };
       }
     ]) wifi_ids

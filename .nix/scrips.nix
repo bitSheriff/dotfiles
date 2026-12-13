@@ -209,7 +209,7 @@ in
     '';
   };
 
-  # Re-encrypts every secret in ./encrypted for the current set of recipients
+  # Re-encrypts every secret in ./secrets for the current set of recipients
   # in .sops.yaml, e.g. after adding or removing an age key. This only
   # rewraps the existing data key for the new recipient list; it does not
   # change the data key itself, so anyone who had access to it before being
@@ -221,12 +221,12 @@ in
     text = ''
       DOTFILES_DIR="''${DOTFILES_DIR:-$HOME/code/dotfiles}"
       cd "''${DOTFILES_DIR}"
-      # The second glob catches dotfiles such as encrypted/.face.enc.
-      sops updatekeys -y encrypted/* encrypted/.[!.]*
+      # The second glob catches dotfiles such as secrets/.face.enc.
+      sops updatekeys -y secrets/* secrets/.[!.]*
     '';
   };
 
-  # Generates a fresh data key for every secret in ./encrypted and
+  # Generates a fresh data key for every secret in ./secrets and
   # re-encrypts their contents with it, then wraps that new data key for the
   # current recipients in .sops.yaml. Use this after revoking someone's
   # access or suspecting a key leak, since sops-update-keys alone leaves the old
@@ -240,7 +240,7 @@ in
       # Unlike `sops updatekeys`, `sops -r -i` only rotates one file per
       # invocation - fed several positional args it silently rotates just
       # the first and warns about the rest. Rotate each file individually.
-      for f in encrypted/* encrypted/.[!.]*; do
+      for f in secrets/* secrets/.[!.]*; do
           sops -r -i "''${f}"
       done
     '';
