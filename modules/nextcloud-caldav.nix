@@ -8,11 +8,7 @@
 {
   config = lib.mkIf config.cfg.office.enable {
     home-manager.users.benjamin = lib.mkIf (lib.elem "benjamin" activeUsers) (
-      {
-        config,
-        pkgs,
-        ...
-      }:
+      { config, pkgs, ... }:
       let
         credentialFile = "${config.xdg.configHome}/vdirsyncer/nextcloud-app-password";
 
@@ -37,18 +33,15 @@
             printf '%s' "$app_password" > ${lib.escapeShellArg credentialFile}
             unset app_password
 
-            set +o pipefail
-            yes | vdirsyncer discover calendar_nextcloud
-            yes | vdirsyncer discover calendar_nextcloud_tasks
-            set -o pipefail
-            vdirsyncer metasync
-            vdirsyncer sync
+            vdirsyncer discover calendar_nextcloud
+            vdirsyncer metasync calendar_nextcloud
+            vdirsyncer sync calendar_nextcloud
           '';
         };
       in
       {
         accounts.calendar = {
-          basePath = config.xdg.dataHome;
+          basePath = "${config.xdg.dataHome}/calendars";
           accounts.nextcloud = {
             primary = true;
 
@@ -66,8 +59,10 @@
 
             vdirsyncer = {
               enable = true;
-              collections = [ "from a" ];
-              itemTypes = [ "VEVENT" ];
+              itemTypes = [
+                "VEVENT"
+                "VTODO"
+              ];
               metadata = [
                 "color"
                 "displayname"
@@ -78,30 +73,6 @@
               enable = true;
               type = "discover";
               glob = "*";
-            };
-          };
-
-          accounts."nextcloud_tasks" = {
-            local.path = "${config.xdg.dataHome}/tasks/nextcloud";
-
-            remote = {
-              type = "caldav";
-              url = "https://cloud.mandl-meyer.me/remote.php/dav/calendars/benjamin/";
-              userName = "benjamin";
-              passwordCommand = [
-                "${pkgs.coreutils}/bin/cat"
-                credentialFile
-              ];
-            };
-
-            vdirsyncer = {
-              enable = true;
-              collections = [ "from a" ];
-              itemTypes = [ "VTODO" ];
-              metadata = [
-                "color"
-                "displayname"
-              ];
             };
           };
         };
@@ -126,7 +97,7 @@
 
           todoman = {
             enable = true;
-            glob = "tasks/todoman/*";
+            glob = "nextcloud/*";
             extraConfig = ''
               date_format = "%d.%m.%Y"
               time_format = "%H:%M"
@@ -137,17 +108,6 @@
         services.vdirsyncer = {
           enable = true;
           frequency = "*:0/10";
-        };
-
-        home.file = {
-          ".local/share/tasks/todoman/haushalt".source =
-            config.lib.file.mkOutOfStoreSymlink "${config.xdg.dataHome}/tasks/nextcloud/haushalt";
-          ".local/share/tasks/todoman/mandl-meyer".source =
-            config.lib.file.mkOutOfStoreSymlink "${config.xdg.dataHome}/tasks/nextcloud/mandl-meyer-1";
-          ".local/share/tasks/todoman/streaming".source =
-            config.lib.file.mkOutOfStoreSymlink "${config.xdg.dataHome}/tasks/nextcloud/streaming";
-          ".local/share/tasks/todoman/studium".source =
-            config.lib.file.mkOutOfStoreSymlink "${config.xdg.dataHome}/tasks/nextcloud/studium-1";
         };
 
         home.packages = [ configureNextcloudCalDAV ];
