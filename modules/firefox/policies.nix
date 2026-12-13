@@ -157,7 +157,8 @@
   HardwareAcceleration = true;
 
   ManualAppUpdateOnly = true;
-  NoDefaultBookmarks = true;
+  # NoDefaultBookmarks must stay unset: it also blocks the startup import of
+  # modules/browser-bookmarks (which replaces the defaults anyway)
   PasswordManagerEnabled = false;
 
   PDFjs = {
