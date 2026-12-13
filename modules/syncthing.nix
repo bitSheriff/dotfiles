@@ -87,6 +87,9 @@ in
     user = "benjamin";
     dataDir = "/home/benjamin/.config/syncthing";
     configDir = "/home/benjamin/.config/syncthing";
+    # Devices/folders are managed via the GUI; the default (true) deletes them on every start.
+    overrideDevices = false;
+    overrideFolders = false;
     settings = {
       gui = {
         insecureSkipHostcheck = true;
