@@ -108,6 +108,10 @@ in
         gui = {
           insecureSkipHostcheck = true;
         };
+        options = {
+          urAccepted = -1; # declined: no usage reports
+          crashReportingEnabled = false;
+        };
         devices = {
           rhodos.id = "FSA7VP5-DNMVSJZ-M7GHF5Y-PMNUN6Z-GZ5AW4N-Z4QJ662-QGYMDA5-JEFJOQ7";
           makedon.id = "LMJFM3O-S5CWTSE-2OPPN55-E5RAFTT-Y5ATRU6-7ZWNZL6-FB6JYAI-QTU4OQE";

@@ -25,7 +25,17 @@ in
   ];
 
   # Networking
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    # Random MAC per Wi-Fi network, stable within it so logins and DHCP leases
+    # keep working. Ethernet keeps the real MAC for router DHCP reservations.
+    wifi.macAddress = "stable";
+    # Don't hand the hostname to every network's DHCP server
+    settings.connection = {
+      "ipv4.dhcp-send-hostname" = false;
+      "ipv6.dhcp-send-hostname" = false;
+    };
+  };
   networking.firewall = {
     allowedTCPPorts = [
       22
@@ -49,11 +59,9 @@ in
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    settings.publish = {
-      "disable-publishing" = false;
-      "publish-addresses" = true;
-      "publish-workstation" = true;
-    };
+    # Discover others (printers etc.) but never announce this host on the LAN.
+    # Moonlight then needs the Sunshine host added once by IP.
+    settings.publish."disable-publishing" = true;
   };
 
   sops.secrets = lib.listToAttrs (
