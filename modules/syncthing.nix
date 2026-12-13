@@ -73,10 +73,21 @@ let
       fi
     '';
   };
+  hostName = config.networking.hostName;
+  # Hosts with cert/key in encrypted/syncthing.yaml; others generate a new identity on first start.
+  hostsWithIdentity = [ "rhodos" ];
+  hasIdentity = builtins.elem hostName hostsWithIdentity;
+  identitySecret = name: {
+    sopsFile = ../encrypted/syncthing.yaml;
+    key = "${hostName}/${name}";
+  };
 in
 {
-
   config = lib.mkIf config.cfg.syncthing.enable {
+    sops.secrets = lib.mkIf hasIdentity {
+      "syncthing/key" = identitySecret "key";
+      "syncthing/cert" = identitySecret "cert";
+    };
     environment.systemPackages = with pkgs; [
       st_resolve
       st_delete
@@ -87,6 +98,8 @@ in
       user = "benjamin";
       dataDir = "/home/benjamin/.config/syncthing";
       configDir = "/home/benjamin/.config/syncthing";
+      key = lib.mkIf hasIdentity config.sops.secrets."syncthing/key".path;
+      cert = lib.mkIf hasIdentity config.sops.secrets."syncthing/cert".path;
       # overrideDevices/overrideFolders stay true: anything not declared here is removed on start.
       settings = {
         gui = {
