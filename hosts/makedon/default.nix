@@ -61,10 +61,17 @@
 
   ## Legion 5 ARH05H ships with the dGPU-only BIOS mode (no AMD iGPU exposed),
   ## so nouveau's lack of color management/gamma support shows as washed-out output.
+  ## powerManagement.enable disabled (was true): NVIDIA's proprietary driver (620.85.02, also
+  ## seen on 580.x/610.57.04) has an unfixed oops in rm_acpi_notify where parallel ACPI notify
+  ## handlers share one RM stack, corrupting it and crashing on kfree(). This freezes the whole
+  ## machine (kworker dies with irqs disabled, never recovers). No released fix yet; NVIDIA is
+  ## testing a per-call-stack patch. See:
+  ## https://forums.developer.nvidia.com/t/620-85-02-oops-in-rm-acpi-notify-when-the-platform-profile-changes-in-d3cold-parallel-acpi-notify-handlers-share-one-rm-stack/390938
+  ## Revisit once that fix lands in a stable driver release.
   hardware.nvidia = {
     open = false; # Turing (RTX 20xx) is GSP-capable, open driver is the recommended default
     modesetting.enable = true;
-    powerManagement.enable = true;
+    powerManagement.enable = false;
     powerManagement.finegrained = false;
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
