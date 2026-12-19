@@ -12,13 +12,16 @@
   ];
   config = lib.mkIf config.cfg.office.enable {
 
-    environment.sessionVariables = {
-      NOTES_DIR = "$HOME/notes";
-      INBOX = "$HOME/notes/Inbox/Inbox.md";
-      INBOX_DIR = "$HOME/notes/Inbox";
-      JOURNAL_DAILY_PATH = "$HOME/notes/Journal/Daily";
-      JOURNAL_WEEKLY_PATH = "$HOME/notes/Journal/Weekly";
-    };
+    programs.zsh.interactiveShellInit = ''
+      export NOTES_DIR="$HOME/notes"
+
+      export INBOX_DIR="$NOTES_DIR/Inbox"
+      export INBOX_FILE="$INBOX_DIR/Inbox.md"
+      export WATCHLATER_FILE="$INBOX_DIR/Save 4 Later.md"
+
+      export JOURNAL_DAILY_PATH="$NOTES_DIR/Journal/Daily"
+      export JOURNAL_WEEKLY_PATH="$NOTES_DIR/Journal/Weekly"
+    '';
 
     environment.systemPackages =
       with pkgs;
@@ -30,6 +33,7 @@
       ++ lib.optionals config.cfg.notes.obsidian.enable [ obsidian ]; # the best note system
 
     programs.zsh.shellAliases = {
+      # Journal
       weekly = "jour --weekly";
       daily = "jour";
       yesterday = "jour -o -1";
@@ -37,6 +41,10 @@
       t = "todo";
       tl = "todo-list";
       tlt = "todo-list --tui";
+
+      # Tasks
+      watchlater = "todo -f $WATCHLATER_FILE";
+      inbox = "todo -f $INBOX_FILE";
     };
 
     systemd.user.services.note-backup = {
