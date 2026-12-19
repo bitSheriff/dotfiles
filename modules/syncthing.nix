@@ -124,6 +124,13 @@ in
             label = "Notes";
             path = config.cfg.syncthing.folders.notes.path;
             fsWatcherDelayS = 120; # wait 2min after last edit, to avoiud live editing sync conflicts
+            versioning = {
+              type = "staggered";
+              params = {
+                cleanInterval = "3600";
+                maxAge = "1209600"; # 14 days
+              };
+            };
             devices = [
               "rhodos"
               "makedon"
