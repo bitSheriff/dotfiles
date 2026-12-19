@@ -98,8 +98,8 @@ in
             "claude-fable-5"
 
             # OpenRouter Models
-            "deepseek/deepseek-v4-flash"
-            "deepseek/deepseek-v4-pro"
+            "deepseek/deepseek-v4-flash-latest"
+            "deepseek/deepseek-v4-pro-latest"
 
             # Local Models -- every model from cfg.development.agentic.localAI.
             # Qualified with the provider prefix on purpose: a bare id like
