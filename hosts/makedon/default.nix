@@ -205,7 +205,7 @@
         enable = true;
         pi-coding-agent.enable = true;
         claude-code.enable = true;
-
+        antigravity.enable = true;
       };
 
       languages = {

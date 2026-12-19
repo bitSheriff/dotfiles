@@ -98,6 +98,7 @@ in
             "claude-fable-5"
 
             # OpenRouter Models
+            "openrouter/auto" # chooses the best model for each task
             "deepseek/deepseek-v4-flash-latest"
             "deepseek/deepseek-v4-pro-latest"
 

@@ -87,6 +87,7 @@
         enable = true;
         pi-coding-agent.enable = true;
         claude-code.enable = true;
+        antigravity.enable = true;
 
         # RTX 4080 (16 GB). Keep models that fit in VRAM - anything larger
         # spills into system RAM and drops to single-digit tokens/s.
