@@ -123,7 +123,8 @@ in
           "j9xha-qhtga" = {
             label = "Notes";
             path = config.cfg.syncthing.folders.notes.path;
-            fsWatcherDelayS = 120; # wait 2min after last edit, to avoiud live editing sync conflicts
+            fsWatcherEnabled = false;
+            rescanIntervalS = 60;
             versioning = {
               type = "staggered";
               params = {
