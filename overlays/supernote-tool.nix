@@ -40,7 +40,7 @@ let
   };
 in
 buildPythonApplication rec {
-  pname = "supernote-tool";
+  pname = "supernotelib";
   version = "0.7.1";
   pyproject = true;
 
