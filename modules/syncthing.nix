@@ -124,7 +124,7 @@ in
             label = "Notes";
             path = config.cfg.syncthing.folders.notes.path;
             fsWatcherEnabled = false;
-            rescanIntervalS = 60;
+            rescanIntervalS = 120;
             versioning = {
               type = "staggered";
               params = {
