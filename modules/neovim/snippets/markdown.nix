@@ -58,4 +58,11 @@
       \$\$
     '';
   }
+
+  ## HUGO specifics
+  {
+    trigger = "sc";
+    description = "general shortcode";
+    body = "{{< $1 >}}";
+  }
 ]
