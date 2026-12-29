@@ -76,38 +76,7 @@ in
       light = "Papirus-Light";
     };
 
-    # Stylix's nvf target still writes nvf's deprecated vim.theme.{name,transparent}
-    # options; disable it and wire Stylix's base16 palette into vim.theme.{themes,default}
-    # directly below.
-    targets.nvf.enable = false;
-  };
-
-  programs.nvf.settings.vim.theme = lib.mkIf config.programs.nvf.enable {
-    enable = true;
-    default = "mini-base16";
-    themes.mini-base16 = {
-      enable = true;
-      setupOpts = {
-        inherit (config.lib.stylix.colors.withHashtag)
-          base00
-          base01
-          base02
-          base03
-          base04
-          base05
-          base06
-          base07
-          base08
-          base09
-          base0A
-          base0B
-          base0C
-          base0D
-          base0E
-          base0F
-          ;
-      };
-    };
+    targets.nvf.plugin = "mini-base16";
   };
 
   # Home-manager-level target overrides

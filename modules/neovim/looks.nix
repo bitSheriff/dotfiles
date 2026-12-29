@@ -5,15 +5,16 @@
   ...
 }:
 {
-  # Colorscheme is owned by Stylix (modules/stylix) - do not
+  # Colorscheme is owned by Stylix (modules/stylix, nvf target) - do not
   # set programs.nvf.settings.vim.theme or load a colorscheme plugin here,
   # it conflicts.
   programs.nvf.settings.vim = {
     # UI plugins
     statusline.lualine = {
       enable = true; # statusline at the bottom
-      # mini-base16 is wired directly in modules/stylix (instead of Stylix's
-      # nvf target), so set lualine's base16 theme explicitly here.
+      # Stylix uses the "mini-base16" nvf plugin (modules/stylix) to avoid
+      # a deprecated option, which means it no longer sets lualine's theme
+      # itself - restore it here at the current (non-deprecated) path.
       setupOpts.options.theme = "base16";
     };
 
