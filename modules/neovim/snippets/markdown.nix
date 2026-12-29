@@ -65,4 +65,13 @@
     description = "general shortcode";
     body = "{{< $1 >}}";
   }
+  {
+    trigger = "scl";
+    description = "general shortcode long";
+    body = ''
+      {{< $1 >}}
+      $2
+      {{< /$1 >}}
+    '';
+  }
 ]
